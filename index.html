@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>✅ TodoMaster - Gérez vos tâches</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- EN-TÊTE -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fas fa-check-circle"></i>
+                <h1>Todo<span>Master</span></h1>
+            </div>
+            <div class="header-controls">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                    <span>Mode sombre</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- STATISTIQUES -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <i class="fas fa-tasks"></i>
+                <div class="stat-info">
+                    <span class="stat-value" id="totalTasks">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-check-circle"></i>
+                <div class="stat-info">
+                    <span class="stat-value" id="completedTasks">0</span>
+                    <span class="stat-label">Terminées</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-clock"></i>
+                <div class="stat-info">
+                    <span class="stat-value" id="pendingTasks">0</span>
+                    <span class="stat-label">En cours</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- AJOUTER UNE TÂCHE -->
+        <div class="add-task-section">
+            <div class="add-task-form">
+                <input type="text" id="taskInput" placeholder="Ajouter une nouvelle tâche..." autocomplete="off">
+                <select id="prioritySelect">
+                    <option value="low">🟢 Basse</option>
+                    <option value="medium" selected>🟡 Moyenne</option>
+                    <option value="high">🔴 Haute</option>
+                </select>
+                <button id="addTaskBtn">
+                    <i class="fas fa-plus"></i> Ajouter
+                </button>
+            </div>
+        </div>
+
+        <!-- FILTRES -->
+        <div class="filters-section">
+            <button class="filter-btn active" data-filter="all">📋 Toutes</button>
+            <button class="filter-btn" data-filter="active">🔄 Actives</button>
+            <button class="filter-btn" data-filter="completed">✅ Terminées</button>
+            <div class="filter-divider"></div>
+            <button class="filter-btn" data-filter="high">🔴 Haute</button>
+            <button class="filter-btn" data-filter="medium">🟡 Moyenne</button>
+            <button class="filter-btn" data-filter="low">🟢 Basse</button>
+        </div>
+
+        <!-- LISTE DES TÂCHES -->
+        <div class="tasks-container">
+            <div class="tasks-list" id="tasksList">
+                <div class="empty-state">
+                    <i class="fas fa-clipboard-list"></i>
+                    <p>Aucune tâche pour le moment</p>
+                    <span>Ajoutez votre première tâche ci-dessus ✨</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACTIONS EN MASSE -->
+        <div class="bulk-actions" id="bulkActions" style="display: none;">
+            <button id="clearCompletedBtn" class="bulk-btn">
+                <i class="fas fa-trash-alt"></i> Supprimer terminées
+            </button>
+            <button id="deleteAllBtn" class="bulk-btn danger">
+                <i class="fas fa-skull-crosswalk"></i> Tout supprimer
+            </button>
+        </div>
+
+        <!-- PIED DE PAGE -->
+        <footer class="app-footer">
+            <p>Les tâches sont sauvegardées automatiquement 📦</p>
+        </footer>
+    </div>
+
+    <!-- MODALE ÉDITION -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Modifier la tâche</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <input type="text" id="editInput" class="modal-input" placeholder="Nouveau texte...">
+            <select id="editPriority" class="modal-select">
+                <option value="low">🟢 Basse</option>
+                <option value="medium">🟡 Moyenne</option>
+                <option value="high">🔴 Haute</option>
+            </select>
+            <div class="modal-buttons">
+                <button id="saveEditBtn" class="modal-save-btn">Sauvegarder</button>
+                <button id="cancelEditBtn" class="modal-cancel-btn">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
